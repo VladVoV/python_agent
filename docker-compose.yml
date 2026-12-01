@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: agent
+      POSTGRES_PASSWORD: agent   # local demo only
+      POSTGRES_DB: globalization
+    ports:
+      - "5433:5432"   # 5433 avoids clashing with another local PostgreSQL
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
